@@ -1,0 +1,197 @@
+/* ===== 青石镇旁观者：艾瑟拉见闻录 - 样式表 ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #1a1a2e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Press Start 2P', 'Microsoft YaHei', 'Courier New', monospace;
+  image-rendering: pixelated;
+}
+
+#game-container {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  border: 4px solid #4a3a2a;
+  box-shadow: 0 0 40px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  width: 800px;
+  height: 600px;
+  image-rendering: pixelated;
+}
+
+#ui-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 800px; height: 600px;
+  pointer-events: none;
+}
+
+.panel {
+  pointer-events: all;
+  position: absolute;
+  background: rgba(20, 15, 10, 0.95);
+  border: 3px solid #6a5a3a;
+  padding: 16px;
+  color: #e8d5b7;
+  font-size: 11px;
+  line-height: 1.8;
+  max-height: 560px;
+  overflow-y: auto;
+}
+
+.panel h2 {
+  color: #f0c040;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 12px;
+  text-shadow: 2px 2px 0 #604000;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #4a3a2a;
+}
+
+.panel h3 {
+  color: #d4a84a;
+  font-size: 12px;
+  margin: 10px 0 6px;
+}
+
+.panel button, .pixel-btn {
+  font-family: 'Press Start 2P', 'Microsoft YaHei', 'Courier New', monospace;
+  font-size: 10px;
+  background: #3a2a1a;
+  color: #e8d5b7;
+  border: 2px solid #6a5a3a;
+  padding: 8px 12px;
+  cursor: pointer;
+  margin: 4px;
+  transition: all 0.1s;
+  image-rendering: pixelated;
+}
+
+.panel button:hover, .pixel-btn:hover {
+  background: #5a4a2a;
+  border-color: #c0a040;
+  color: #f0d060;
+}
+
+.panel button:active, .pixel-btn:active {
+  background: #2a1a0a;
+  transform: scale(0.95);
+}
+
+.panel button.primary {
+  background: #4a3020;
+  border-color: #c0a040;
+  color: #f0c040;
+}
+
+.panel button.danger {
+  background: #4a2020;
+  border-color: #a04040;
+  color: #f08080;
+}
+
+.panel button.small {
+  font-size: 8px;
+  padding: 4px 8px;
+}
+
+.panel label {
+  color: #c0a060;
+  font-size: 10px;
+  display: block;
+  margin: 6px 0 2px;
+}
+
+.panel .stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.panel .stat-label { color: #a09070; }
+.panel .stat-value { color: #e8d5b7; }
+
+.hp-bar, .mp-bar, .exp-bar {
+  height: 10px;
+  border: 1px solid #4a3a2a;
+  margin: 3px 0;
+  image-rendering: pixelated;
+}
+
+.hp-bar { background: #2a1010; }
+.hp-bar .fill { height: 100%; background: #c04040; }
+
+.mp-bar { background: #10102a; }
+.mp-bar .fill { height: 100%; background: #4060c0; }
+
+.exp-bar { background: #1a1a0a; }
+.exp-bar .fill { height: 100%; background: #80c040; }
+
+/* 滚动条 */
+.panel::-webkit-scrollbar { width: 8px; }
+.panel::-webkit-scrollbar-track { background: #1a1510; }
+.panel::-webkit-scrollbar-thumb { background: #4a3a2a; border: 1px solid #6a5a3a; }
+
+/* 消息日志 */
+#message-log {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: rgba(10, 8, 5, 0.9);
+  border-top: 2px solid #4a3a2a;
+  padding: 8px 12px;
+  color: #a09070;
+  font-size: 10px;
+  overflow-y: auto;
+  pointer-events: all;
+}
+
+#message-log .log-entry { padding: 1px 0; }
+#message-log .log-entry.important { color: #f0c040; }
+#message-log .log-entry.combat { color: #f08080; }
+#message-log .log-entry.reward { color: #80c040; }
+
+/* 动画 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.shake { animation: shake 0.15s ease-in-out 3; }
+
+/* 响应式：小屏幕缩放 */
+@media (max-width: 840px) {
+  #game-container {
+    width: 100vw;
+    height: 75vw;
+    max-height: 100vh;
+  }
+  #game-canvas {
+    width: 100%;
+    height: 100%;
+  }
+  #ui-overlay {
+    width: 100%;
+    height: 100%;
+  }
+}
