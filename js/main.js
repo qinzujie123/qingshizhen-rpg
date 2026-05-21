@@ -8,6 +8,7 @@ let loadTotal = 0;
 function init() {
   initRenderer();
   initSound();
+  loadSFXData();
   initBGM();
 
   // 初始化游戏状态
